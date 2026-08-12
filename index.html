@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="home.title">Withermount</title>
+<meta name="description" content="Withermount builds market data products for the Taiwan exchanges — cleaner, faster data for retail and institutional traders.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/strings.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<!-- NOTE: header + footer are duplicated across all four pages. Edit all four. -->
+<header class="site-header">
+  <nav class="wrap nav">
+    <a class="brand" href="index.html">Wither<span>mount</span></a>
+    <a class="nav-link" href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
+    <a class="nav-link" href="products.html" data-i18n="nav.products">Products</a>
+    <a class="nav-link" href="description.html" data-i18n="nav.desc">Descriptions</a>
+    <a class="nav-link" href="contact.html" data-i18n="nav.contact">Contact</a>
+    <button class="lang-toggle" type="button" aria-label="切換為中文">繁中</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="home.eyebrow">Taiwan market data</p>
+      <h1 data-i18n="home.h1">Cleaner, faster data for the Taiwan market.</h1>
+      <p class="lede" data-i18n="home.lede">Withermount builds market data products for the Taiwan exchanges. We take the raw feeds — TWSE, TAIFEX, the warrant market — clean them up, compute what is missing, and hand back something you can trade on instead of something you have to reconcile first.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="products.html" data-i18n="home.ctaProducts">See what we build</a>
+        <a class="btn btn-ghost" href="contact.html" data-i18n="home.ctaContact">Talk to us</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label" data-i18n="home.missionLabel">Our mission</p>
+      <h2 class="mission-h" data-i18n="home.missionH">Traders in Taiwan should not be the last people to get usable data.</h2>
+      <div class="prose">
+        <p data-i18n="home.missionP1">Taiwan market data is scattered. Quotes sit in one place, contract specifications in another, and the derived figures that actually inform a decision — implied volatility, greeks, real leverage — usually sit nowhere at all. Institutions end up rebuilding the same pipeline in private, and retail traders mostly go without.</p>
+        <p data-i18n="home.missionP2">We are closing that gap for both. The same cleaned, computed data, delivered fast enough to act on, whether you are running a book or trading your own account.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label" data-i18n="home.principlesLabel">How we work</p>
+      <div class="grid-cells grid-3">
+        <div class="cell">
+          <h3 data-i18n="home.pr1t">Cleaned, not just relayed</h3>
+          <p data-i18n="home.pr1p">We reconcile across sources and fall back when a primary feed is thin, so what you get is a usable price rather than whatever the exchange file happened to contain that day.</p>
+        </div>
+        <div class="cell">
+          <h3 data-i18n="home.pr2t">Fast enough to act on</h3>
+          <p data-i18n="home.pr2p">Live through Taiwan market hours and computed on the Asia/Taipei clock, so nothing is a day stale because of where a server happens to sit.</p>
+        </div>
+        <div class="cell">
+          <h3 data-i18n="home.pr3t">Open about method</h3>
+          <p data-i18n="home.pr3p">Every assumption behind a computed number — model, rate, contract size — is published rather than buried. You can check our work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label" data-i18n="home.buildLabel">What we build</p>
+      <div class="grid-cells grid-3">
+        <div class="cell">
+          <div class="product-head">
+            <h3 data-i18n="prod.p1name">Taiwan Warrant &amp; Options Scanner</h3>
+            <span class="badge" data-i18n="prod.badgeBeta">Beta</span>
+          </div>
+          <p data-i18n="home.b1p">Live warrant and TAIFEX option chains on one screen, with implied volatility, delta and real leverage computed on every contract.</p>
+        </div>
+        <div class="cell">
+          <div class="product-head">
+            <h3 data-i18n="prod.r2t">Historical data</h3>
+            <span class="badge badge-soon" data-i18n="prod.badgeSoon">Planned</span>
+          </div>
+          <p data-i18n="prod.r2p">End-of-day snapshots of the priced chain, so a strategy can be tested against something other than today.</p>
+        </div>
+        <div class="cell">
+          <div class="product-head">
+            <h3 data-i18n="prod.r3t">API access</h3>
+            <span class="badge badge-soon" data-i18n="prod.badgeSoon">Planned</span>
+          </div>
+          <p data-i18n="prod.r3p">The same priced contracts over an API, for people who want the numbers in their own model rather than on a screen.</p>
+        </div>
+      </div>
+      <p class="lede road-note" data-i18n="home.buildNote">One product is live in beta, two more are in progress. Full detail on the products page.</p>
+      <div class="cta-row road-note">
+        <a class="btn btn-ghost" href="products.html" data-i18n="home.buildCta">All products</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label" data-i18n="home.sourcesLabel">Where the data comes from</p>
+      <ul class="chips">
+        <li class="chip">TWSE</li>
+        <li class="chip">TAIFEX</li>
+        <li class="chip">TWSE MIS</li>
+        <li class="chip">CMoney</li>
+        <li class="chip">Yahoo Finance</li>
+        <li class="chip" data-i18n="src.tz">Asia/Taipei clock</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap">
+      <h2 data-i18n="band.h2">Our first product is in beta.</h2>
+      <p data-i18n="band.p">We release access in small batches while the data pipeline is tuned. Leave your email and we will send an invite with the next round.</p>
+      <a class="btn btn-primary" href="contact.html" data-i18n="band.cta">Join the beta</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span data-i18n="foot.brand">Withermount</span>
+    <span data-i18n="foot.tag">Taiwan market data</span>
+    <a class="push" href="contact.html" data-i18n="foot.contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>

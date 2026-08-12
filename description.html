@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="doc.title">Descriptions · Withermount</title>
+<meta name="description" content="A walkthrough of the Withermount scanner: the warrant chain, the TAIFEX options board, the IV surface, the filters, and the assumptions behind every number.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/strings.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<!-- NOTE: header + footer are duplicated across all four pages. Edit all four. -->
+<header class="site-header">
+  <nav class="wrap nav">
+    <a class="brand" href="index.html">Wither<span>mount</span></a>
+    <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
+    <a class="nav-link" href="products.html" data-i18n="nav.products">Products</a>
+    <a class="nav-link" href="description.html" aria-current="page" data-i18n="nav.desc">Descriptions</a>
+    <a class="nav-link" href="contact.html" data-i18n="nav.contact">Contact</a>
+    <button class="lang-toggle" type="button" aria-label="切換為中文">繁中</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="doc.eyebrow">How it works</p>
+      <h1 data-i18n="doc.h1">What the scanner actually does</h1>
+      <p class="lede" data-i18n="doc.lede">A walkthrough of each screen, the assumptions behind the numbers, and why this exists at all.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap doc">
+
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          <li><a href="#warrant-scanner" data-i18n="doc.toc1">Warrant Scanner</a></li>
+          <li><a href="#options-scanner" data-i18n="doc.toc2">Options Scanner</a></li>
+          <li><a href="#iv-surface" data-i18n="doc.toc3">IV Surface</a></li>
+          <li><a href="#filters" data-i18n="doc.toc4">Filters</a></li>
+          <li><a href="#method" data-i18n="doc.toc5">Method notes</a></li>
+          <li><a href="#about" data-i18n="doc.toc6">About</a></li>
+        </ol>
+      </nav>
+
+      <div>
+
+        <!-- Screenshot slots: drop a PNG at the path in src and the dashed
+             placeholder frame is replaced automatically. No code edit needed. -->
+        <article class="doc-section">
+          <h2 id="warrant-scanner" data-i18n="doc.s1h">Warrant Scanner</h2>
+          <figure class="shot">
+            <div class="frame">
+              <img src="assets/img/warrant-scanner.png" alt="The Warrant Scanner screen"
+                   onload="this.closest('.shot').classList.add('has-img')"
+                   onerror="this.remove()">
+              <p class="placeholder"><span data-i18n="contact.shot">Screenshot</span><br>assets/img/warrant-scanner.png</p>
+            </div>
+            <figcaption data-i18n="doc.s1cap">Warrant Scanner — live chain with IV, delta, leverage and time value per row.</figcaption>
+          </figure>
+          <div class="prose">
+            <p data-i18n="doc.s1p1">Pick an underlying and the scanner fetches its full live warrant chain. Every warrant on the list is priced on the spot: implied volatility, delta, real leverage, time value, and time value as a percentage of the underlying.</p>
+            <p data-i18n="doc.s1p2">Implied volatility is solved from the ask, not the last trade. A warrant that last printed an hour ago tells you nothing about what you can buy it for now — the ask is the price you would actually pay, so that is the price the model is fitted to.</p>
+          </div>
+        </article>
+
+        <article class="doc-section">
+          <h2 id="options-scanner" data-i18n="doc.s2h">Options Scanner</h2>
+          <figure class="shot">
+            <div class="frame">
+              <img src="assets/img/options-scanner.png" alt="The Options Scanner screen"
+                   onload="this.closest('.shot').classList.add('has-img')"
+                   onerror="this.remove()">
+              <p class="placeholder"><span data-i18n="contact.shot">Screenshot</span><br>assets/img/options-scanner.png</p>
+            </div>
+            <figcaption data-i18n="doc.s2cap">Options Scanner — TAIFEX equity option board, priced the same way as the warrants.</figcaption>
+          </figure>
+          <div class="prose">
+            <p data-i18n="doc.s2p1">The same treatment for TAIFEX equity options. Quotes come from the last-best-price columns of the exchange's own file, and every contract gets the same implied volatility, delta and leverage figures as the warrants, so the two sit on one scale.</p>
+            <p data-i18n="doc.s2p2">Each row is flagged with where its price came from — a live bid and ask, or a settlement-price fallback when the contract has not traded. A settlement price is not something you can hit, and the flag keeps you from treating it as if it were.</p>
+          </div>
+        </article>
+
+        <article class="doc-section">
+          <h2 id="iv-surface" data-i18n="doc.s3h">IV Surface</h2>
+          <figure class="shot">
+            <div class="frame">
+              <img src="assets/img/iv-surface.png" alt="The IV Surface screen"
+                   onload="this.closest('.shot').classList.add('has-img')"
+                   onerror="this.remove()">
+              <p class="placeholder"><span data-i18n="contact.shot">Screenshot</span><br>assets/img/iv-surface.png</p>
+            </div>
+            <figcaption data-i18n="doc.s3cap">IV Surface — implied volatility across strike and days to expiry.</figcaption>
+          </figure>
+          <div class="prose">
+            <p data-i18n="doc.s3p1">The IV Surface takes every warrant on the underlying and plots its implied volatility against strike and days to expiry, drawn as a 3D surface you can rotate.</p>
+            <p data-i18n="doc.s3p2">One warrant quoted in isolation tells you very little. The same warrant sitting well above or below the surface its neighbours form tells you it is priced rich or cheap relative to the rest of the issuer's book — and that is visible in a second on the surface, where a table of numbers hides it.</p>
+          </div>
+        </article>
+
+        <article class="doc-section">
+          <h2 id="filters" data-i18n="doc.s4h">Filters</h2>
+          <div class="prose intro">
+            <p data-i18n="doc.s4p1">A single underlying can carry hundreds of live warrants. The filters exist to get that down to the few worth a second look, and they apply to the scanner results directly.</p>
+          </div>
+          <ul class="notes">
+            <li><span class="n-k" data-i18n="doc.f1k">Option type</span><span class="n-v" data-i18n="doc.f1v">Calls only, puts only, or both.</span></li>
+            <li><span class="n-k" data-i18n="doc.f2k">Days to expiry</span><span class="n-v" data-i18n="doc.f2v">Drop contracts expiring sooner or later than you want to hold.</span></li>
+            <li><span class="n-k" data-i18n="doc.f3k">Minimum leverage</span><span class="n-v" data-i18n="doc.f3v">Hide anything that will not move enough to be worth the spread.</span></li>
+            <li><span class="n-k" data-i18n="doc.f4k">Maximum time value %</span><span class="n-v" data-i18n="doc.f4v">Cap how much extrinsic value you are willing to pay for, as a share of the underlying.</span></li>
+            <li><span class="n-k" data-i18n="doc.f5k">Minimum volume</span><span class="n-v" data-i18n="doc.f5v">Drop contracts too thin to get out of.</span></li>
+          </ul>
+        </article>
+
+        <article class="doc-section">
+          <h2 id="method" data-i18n="doc.s5h">Method notes</h2>
+          <div class="prose intro">
+            <p data-i18n="doc.s5p1">The assumptions behind every number on the screen. They are listed here rather than buried, because a leverage figure is only useful if you know what went into it.</p>
+          </div>
+          <ul class="notes">
+            <li><span class="n-k" data-i18n="doc.n1k">Implied volatility</span><span class="n-v" data-i18n="doc.n1v">Black-Scholes IV solved by Brent's method on the executable ask, over the range 1e-6 to 5.0.</span></li>
+            <li><span class="n-k" data-i18n="doc.n2k">Risk-free rate</span><span class="n-v" data-i18n="doc.n2v">1.875% continuous, the Taiwan central bank benchmark.</span></li>
+            <li><span class="n-k" data-i18n="doc.n3k">Real leverage</span><span class="n-v" data-i18n="doc.n3v">Underlying price × delta ÷ warrant ask — the move you actually get, not the nominal gearing.</span></li>
+            <li><span class="n-k" data-i18n="doc.n4k">Contract size</span><span class="n-v" data-i18n="doc.n4v">Taiwan equity options are 2,000 shares per contract; TXO index options are NT$50 per point.</span></li>
+            <li><span class="n-k" data-i18n="doc.n5k">Clock</span><span class="n-v" data-i18n="doc.n5v">Every days-to-expiry figure is computed on the Asia/Taipei date, wherever you are reading from.</span></li>
+            <li><span class="n-k" data-i18n="doc.n6k">Sources</span><span class="n-v" data-i18n="doc.n6v">Warrant chain from CMoney, options from the TAIFEX daily file, spot from TWSE MIS with a Yahoo Finance fallback.</span></li>
+          </ul>
+        </article>
+
+        <article class="doc-section">
+          <h2 id="about" data-i18n="doc.s6h">About</h2>
+          <div class="prose">
+            <p data-i18n="doc.s6p1">The scanner started as our own tooling. Taiwan warrant prices, TAIFEX option prices and the underlying spot all live in different places, none of them show you implied volatility, and putting them side by side meant a broker screen, the exchange website and a spreadsheet open at once.</p>
+            <p data-i18n="doc.s6p2">So we built the screen we wanted: one page where every contract on an underlying is already priced, and the filters do the narrowing. It has been running against live data through several expiries.</p>
+            <p data-i18n="doc.s6p3">That is the pattern for everything we make — clean the feed, compute what is missing, and give retail and institutional traders in Taiwan the same quality of data. The scanner is the first product; next is more of the TAIFEX board, history to test against, and the same numbers over an API. If you want one of those sooner than the others, tell us.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap">
+      <h2 data-i18n="band.h2">Our first product is in beta.</h2>
+      <p data-i18n="band.p">We release access in small batches while the data pipeline is tuned. Leave your email and we will send an invite with the next round.</p>
+      <a class="btn btn-primary" href="contact.html" data-i18n="band.cta">Join the beta</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span data-i18n="foot.brand">Withermount</span>
+    <span data-i18n="foot.tag">Taiwan market data</span>
+    <a class="push" href="contact.html" data-i18n="foot.contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>

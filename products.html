@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="prod.title">Products · Withermount</title>
+<meta name="description" content="The Taiwan Warrant & Options Scanner — live warrant chain, TAIFEX equity options and an IV surface on one screen. In beta; access through the signup list.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/strings.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<!-- NOTE: header + footer are duplicated across all four pages. Edit all four. -->
+<header class="site-header">
+  <nav class="wrap nav">
+    <a class="brand" href="index.html">Wither<span>mount</span></a>
+    <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
+    <a class="nav-link" href="products.html" aria-current="page" data-i18n="nav.products">Products</a>
+    <a class="nav-link" href="description.html" data-i18n="nav.desc">Descriptions</a>
+    <a class="nav-link" href="contact.html" data-i18n="nav.contact">Contact</a>
+    <button class="lang-toggle" type="button" aria-label="切換為中文">繁中</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="prod.eyebrow">One product, in beta</p>
+      <h1 data-i18n="prod.h1">Products</h1>
+      <p class="lede" data-i18n="prod.lede">Everything below runs on the same pipeline: live quotes in, priced contracts out. We have not published pricing yet — access is going out through the beta list.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <article class="product">
+        <div>
+          <div class="product-head">
+            <h2 data-i18n="prod.p1name">Taiwan Warrant &amp; Options Scanner</h2>
+            <span class="badge" data-i18n="prod.badgeBeta">Beta</span>
+          </div>
+          <div class="prose">
+            <p data-i18n="prod.p1desc">A single screen for the Taiwan warrant and equity option market. It fetches the live chain, prices every contract, and lets you cut the list down to the handful worth looking at.</p>
+            <p data-i18n="prod.p1for">We built it for traders who were already doing this by hand across a broker screen, the TAIFEX site and a spreadsheet.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="contact.html" data-i18n="prod.ctaBeta">Join the beta</a>
+            <a class="btn btn-ghost" href="description.html" data-i18n="prod.ctaDetail">Read the full walkthrough</a>
+          </div>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <h3 data-i18n="prod.feat1t">Warrant Scanner</h3>
+            <p data-i18n="prod.feat1p">Live warrant chain with IV, delta, real leverage, time value and time value %.</p>
+          </li>
+          <li>
+            <h3 data-i18n="prod.feat2t">Options Scanner</h3>
+            <p data-i18n="prod.feat2p">TAIFEX equity option quotes priced the same way, with live-quote vs settlement flagged.</p>
+          </li>
+          <li>
+            <h3 data-i18n="prod.feat3t">IV Surface</h3>
+            <p data-i18n="prod.feat3p">3D volatility surface across strike and days to expiry.</p>
+          </li>
+          <li>
+            <h3 data-i18n="prod.feat4t">Filters</h3>
+            <p data-i18n="prod.feat4p">Cut by option type, days to expiry, minimum leverage, maximum time value % and minimum volume.</p>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label" data-i18n="tbl.coverageLabel">Coverage today</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="tbl.code">Code</th>
+              <th data-i18n="tbl.underlying">Underlying</th>
+              <th data-i18n="tbl.option">TAIFEX option</th>
+              <th data-i18n="tbl.size">Contract size</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="code">2330</td><td data-i18n="u.2330">台積電 · TSMC</td><td class="opt">CDA, CDO</td><td data-i18n="tbl.shares">2,000 shares</td></tr>
+            <tr><td class="code">2303</td><td data-i18n="u.2303">聯電 · UMC</td><td class="opt">CCO</td><td data-i18n="tbl.shares">2,000 shares</td></tr>
+            <tr><td class="code">2603</td><td data-i18n="u.2603">長榮 · Evergreen</td><td class="opt">CZA, CZO</td><td data-i18n="tbl.shares">2,000 shares</td></tr>
+            <tr><td class="code">2881</td><td data-i18n="u.2881">富邦金 · Fubon Financial</td><td class="opt">CEO</td><td data-i18n="tbl.shares">2,000 shares</td></tr>
+            <tr><td class="code">2882</td><td data-i18n="u.2882">國泰金 · Cathay Financial</td><td class="opt">CKO</td><td data-i18n="tbl.shares">2,000 shares</td></tr>
+            <tr><td class="code">TXO</td><td data-i18n="u.txo">加權指數 · TAIEX Index</td><td class="opt">TXO</td><td data-i18n="tbl.point">NT$50 / point</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label" data-i18n="prod.roadLabel">On the roadmap</p>
+      <ul class="roadmap">
+        <li>
+          <div class="product-head">
+            <h3 data-i18n="prod.r1t">Wider coverage</h3>
+            <span class="badge badge-soon" data-i18n="prod.badgeSoon">Planned</span>
+          </div>
+          <p data-i18n="prod.r1p">More Taiwan underlyings on the warrant side, and the rest of the TAIFEX equity option board.</p>
+        </li>
+        <li>
+          <div class="product-head">
+            <h3 data-i18n="prod.r2t">Historical data</h3>
+            <span class="badge badge-soon" data-i18n="prod.badgeSoon">Planned</span>
+          </div>
+          <p data-i18n="prod.r2p">End-of-day snapshots of the priced chain, so a strategy can be tested against something other than today.</p>
+        </li>
+        <li>
+          <div class="product-head">
+            <h3 data-i18n="prod.r3t">API access</h3>
+            <span class="badge badge-soon" data-i18n="prod.badgeSoon">Planned</span>
+          </div>
+          <p data-i18n="prod.r3p">The same priced contracts over an API, for people who want the numbers in their own model rather than on a screen.</p>
+        </li>
+      </ul>
+      <p class="lede road-note" data-i18n="prod.roadNote">Not sold yet, and we are not promising dates. We list them so you know where this is going — if one of these is what you actually need, tell us on the contact page and it moves up.</p>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap">
+      <h2 data-i18n="band.h2">Our first product is in beta.</h2>
+      <p data-i18n="band.p">We release access in small batches while the data pipeline is tuned. Leave your email and we will send an invite with the next round.</p>
+      <a class="btn btn-primary" href="contact.html" data-i18n="band.cta">Join the beta</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span data-i18n="foot.brand">Withermount</span>
+    <span data-i18n="foot.tag">Taiwan market data</span>
+    <a class="push" href="contact.html" data-i18n="foot.contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>

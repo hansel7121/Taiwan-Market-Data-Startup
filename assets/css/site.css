@@ -1,0 +1,414 @@
+/* ==========================================================================
+   Withermount — site stylesheet
+   Direction: Terminal. Dark is the default; light is the override.
+   Every colour is a token. Never hard-code a colour in a component rule,
+   or it will only be right in one of the two schemes.
+   ========================================================================== */
+
+/* --- tokens: dark (default) ---------------------------------------------- */
+:root {
+  --bg:          #0d1013;
+  --panel:       #151a1f;
+  --panel-2:     #11161a;
+  --ink:         #d8dee4;
+  --ink-strong:  #f2f5f7;
+  --muted:       #7b8794;
+  --line:        #222a31;
+  --line-soft:   #1a2026;
+  --accent:      #e0a137;
+  --accent-ink:  #0d1013;
+  --accent-soft: rgba(224, 161, 55, .12);
+
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Mono", "Roboto Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --wrap: 1080px;
+  /* One line-height for both languages. A separate, looser value for Chinese
+     reads slightly better on its own, but it changes every block's height on
+     toggle, which is worse than the small compromise. */
+  --lh:   1.65;
+}
+
+/* --- tokens: light ------------------------------------------------------- */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg:          #f4f5f6;
+    --panel:       #ffffff;
+    --panel-2:     #fbfbfc;
+    --ink:         #242b31;
+    --ink-strong:  #0d1013;
+    --muted:       #5d6871;
+    --line:        #d9dee2;
+    --line-soft:   #e7eaed;
+    --accent:      #9a6408;
+    --accent-ink:  #ffffff;
+    --accent-soft: rgba(154, 100, 8, .09);
+  }
+}
+:root[data-theme="light"] {
+  --bg:          #f4f5f6;
+  --panel:       #ffffff;
+  --panel-2:     #fbfbfc;
+  --ink:         #242b31;
+  --ink-strong:  #0d1013;
+  --muted:       #5d6871;
+  --line:        #d9dee2;
+  --line-soft:   #e7eaed;
+  --accent:      #9a6408;
+  --accent-ink:  #ffffff;
+  --accent-soft: rgba(154, 100, 8, .09);
+}
+
+/* --- Chinese typography ---------------------------------------------------
+   Menlo / SF Mono carry no CJK glyphs, so the mono stack has to fall through
+   to a Chinese face. Letter-spacing that suits Latin small-caps looks broken
+   on CJK, so it is dialled back too.
+
+   THE OPTICAL PROBLEM. A CJK glyph fills ~82% of the em box and *every*
+   character fills it; Latin lowercase fills ~47% and only h/p/y/k reach the
+   full extent. So at a byte-identical font-size the Chinese reads roughly a
+   third larger. 0.90-0.95 is the conventional CJK/Latin optical pairing.
+
+   WHY NOT `font-size: 93%` ON THE ROOT. It was tried and it is wrong here.
+   Shrinking the root shrinks *everything*: every rem font-size, every `em`
+   measure, every line-height, and — worst — the Latin strings that never get
+   translated. "Withermount", "Beta", "TWSE", "TAIFEX" are the same characters
+   in both languages, and the root shrink made them visibly change size on
+   toggle. It also made the literal complaint true: font-size really did change.
+
+   WHAT THIS DOES INSTEAD. The CJK face is re-declared at `size-adjust: 93%`
+   and inserted into the stack *after* the Latin faces. -apple-system / SF Mono
+   carry no CJK, so Chinese glyphs fall through to the adjusted face and get the
+   correction; Latin glyphs never reach it and stay exactly the size they are in
+   English. Root font-size, every rem, every `em` measure and every line-height
+   are byte-identical in both languages. Measured: "Withermount" 547.95px in
+   both; 資 100.41px -> 93.38px.                                              */
+@font-face {
+  font-family: "WM CJK";
+  src: local("PingFang TC"), local("PingFangTC-Regular"),
+       local("Noto Sans TC"), local("NotoSansTC-Regular"),
+       local("Microsoft JhengHei");
+  font-weight: 100 500;
+  size-adjust: 93%;
+  unicode-range: U+2E80-2EFF, U+3000-303F, U+3100-312F, U+31A0-31BF,
+                 U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F,
+                 U+FF00-FFEF;
+}
+@font-face {
+  font-family: "WM CJK";
+  src: local("PingFangTC-Semibold"), local("PingFang TC Semibold"),
+       local("Noto Sans TC"), local("NotoSansTC-Bold"),
+       local("Microsoft JhengHei Bold");
+  font-weight: 600 900;
+  size-adjust: 93%;
+  unicode-range: U+2E80-2EFF, U+3000-303F, U+3100-312F, U+31A0-31BF,
+                 U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FE30-FE4F,
+                 U+FF00-FFEF;
+}
+html[lang^="zh"] {
+  --mono: ui-monospace, SFMono-Regular, Menlo, "WM CJK", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "WM CJK", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+}
+/* NOT .brand — the wordmark is the Latin string "Withermount" in both
+   languages, so retracking it made the logo jump 13.5% narrower on toggle. */
+html[lang^="zh"] .eyebrow,
+html[lang^="zh"] .label,
+html[lang^="zh"] .nav-link,
+html[lang^="zh"] .btn,
+html[lang^="zh"] th,
+html[lang^="zh"] .metric-k { letter-spacing: .04em; }
+
+/* --- base ---------------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+/* Root stays a percentage, never a px value, so the browser's own font-size
+   setting is still respected. Every font-size below is in rem off this. */
+html { font-size: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: var(--lh);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+a:focus-visible,
+button:focus-visible,
+iframe:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--accent); color: var(--accent-ink);
+  padding: 10px 16px; font-family: var(--mono); font-size: 0.8125rem; z-index: 10;
+}
+.skip:focus { left: 0; }
+
+/* --- header / nav ---------------------------------------------------------
+   NOTE: the nav and footer markup is duplicated in all four HTML files.
+   There is no build step, so an edit here has to be repeated in each one.   */
+.site-header { border-bottom: 1px solid var(--line); background: var(--panel-2); }
+.nav { display: flex; align-items: center; gap: 26px; min-height: 56px; flex-wrap: wrap; }
+
+.brand {
+  font-family: var(--mono);
+  font-size: 0.875rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-strong); text-decoration: none;
+  margin-right: auto; padding: 8px 0;
+}
+.brand span { color: var(--accent); }
+
+.nav-link {
+  font-family: var(--mono);
+  font-size: 0.78125rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  padding: 4px 0; border-bottom: 1px solid transparent;
+  transition: color .12s linear, border-color .12s linear;
+}
+.nav-link:hover { color: var(--ink-strong); border-bottom-color: var(--accent); }
+.nav-link[aria-current="page"] { color: var(--ink-strong); border-bottom-color: var(--accent); }
+
+.lang-toggle {
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: .06em;
+  /* Buttons do not inherit body's line-height. Without this it computes to
+     `normal`, a per-font metric, and the button resized 29px -> 26px as its
+     own label flipped 繁中 <-> EN — on the very element being clicked. */
+  line-height: var(--lh);
+  color: var(--muted); background: transparent;
+  border: 1px solid var(--line); padding: 5px 10px; cursor: pointer;
+  transition: color .12s linear, border-color .12s linear;
+}
+.lang-toggle:hover { color: var(--ink-strong); border-color: var(--accent); }
+
+/* --- typography ---------------------------------------------------------- */
+h1, h2, h3 { font-family: var(--mono); color: var(--ink-strong); font-weight: 600; letter-spacing: -.01em; }
+
+h1 {
+  font-size: clamp(1.875rem, 4.4vw, 2.875rem); line-height: 1.18;
+  letter-spacing: -.015em; margin: 0 0 20px; max-width: 10em; text-wrap: balance;
+}
+h2 { font-size: 1.1875rem; margin: 0 0 10px; }
+h3 { font-size: 0.9375rem; margin: 0 0 8px; }
+
+.eyebrow, .label {
+  font-family: var(--mono); font-size: 0.71875rem;
+  letter-spacing: .18em; text-transform: uppercase; margin: 0 0 22px;
+}
+.eyebrow { color: var(--accent); }
+.label   { color: var(--muted); }
+
+/* Measures are in `em`, never `ch`. `1ch` is the width of the font's own "0"
+   glyph, so a `ch` measure resizes the moment the stack swaps to PingFang TC
+   and the whole page rewraps on language toggle. `em` tracks font-size only,
+   which is identical in both languages, so the columns hold still. Each value
+   below is its old `ch` figure × 0.5 — the same width for English, and a
+   sensible 30-35 CJK characters per line for Chinese. */
+.lede { font-size: 1.0625rem; color: var(--muted); max-width: 30em; margin: 0 0 32px; }
+/* Mission statement — the one place a heading is allowed to run large. */
+.mission-h {
+  font-size: clamp(1.375rem, 2.8vw, 1.875rem); line-height: 1.3;
+  max-width: 12em; margin: 0 0 20px; text-wrap: balance;
+}
+.prose { max-width: 34em; }
+.prose p { color: var(--muted); margin: 0 0 16px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink-strong); font-weight: 600; }
+code {
+  font-family: var(--mono); font-size: .92em;
+  background: var(--accent-soft); color: var(--ink-strong);
+  padding: 1px 5px; font-variant-numeric: tabular-nums;
+}
+
+/* --- buttons ------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  font-family: var(--mono); font-size: 0.8125rem;
+  letter-spacing: .07em; text-transform: uppercase; text-decoration: none;
+  padding: 11px 20px; border: 1px solid var(--accent);
+  transition: background-color .12s linear, color .12s linear, border-color .12s linear;
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: transparent; color: var(--accent); }
+.btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* --- sections ------------------------------------------------------------ */
+.hero { border-bottom: 1px solid var(--line); padding: 76px 0 68px; }
+.page-head { border-bottom: 1px solid var(--line); padding: 60px 0 48px; }
+.page-head h1 { font-size: clamp(1.75rem, 3.6vw, 2.375rem); margin-bottom: 16px; }
+
+.section { border-bottom: 1px solid var(--line); padding: 56px 0; }
+
+/* --- grids of bordered cells --------------------------------------------- */
+.grid-cells {
+  display: grid; gap: 1px;
+  background: var(--line); border: 1px solid var(--line);
+}
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.cell { background: var(--panel); padding: 24px; }
+.cell p { margin: 0; color: var(--muted); font-size: 0.90625rem; }
+
+.metric-k {
+  font-family: var(--mono); font-size: 0.6875rem;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 8px;
+}
+.metric-v {
+  font-family: var(--mono); font-size: 0.9375rem; color: var(--ink-strong);
+  margin: 0 0 6px; font-variant-numeric: tabular-nums;
+}
+.metric-d { font-size: 0.8125rem; color: var(--muted); margin: 0; }
+
+/* --- table --------------------------------------------------------------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; background: var(--panel); }
+th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--line-soft); font-size: 0.875rem; }
+th {
+  font-family: var(--mono); font-size: 0.6875rem;
+  letter-spacing: .14em; text-transform: uppercase; font-weight: 500;
+  color: var(--muted); background: var(--panel-2);
+  border-bottom: 1px solid var(--line);
+}
+tbody tr:last-child td { border-bottom: 0; }
+td.code { font-family: var(--mono); color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+td.opt  { font-family: var(--mono); color: var(--accent); font-size: 0.8125rem; }
+
+/* --- chips --------------------------------------------------------------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.chip {
+  font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
+  border: 1px solid var(--line); background: var(--panel); padding: 5px 10px;
+}
+
+/* --- product card -------------------------------------------------------- */
+.product {
+  background: var(--panel); border: 1px solid var(--line);
+  padding: 32px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px;
+}
+.product-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+/* Both heading levels appear in this row (h2 on the product, h3 on roadmap
+   items). Zero the margin on both here, and do NOT set a margin on
+   `.roadmap h3` further down — equal specificity, later rule wins. */
+.product-head h2, .product-head h3 { margin: 0; }
+.product-head h2 { font-size: 1.375rem; }
+.product .cta-row { margin-top: 24px; }
+.badge {
+  font-family: var(--mono); font-size: 0.65625rem;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--accent); padding: 3px 8px;
+}
+.badge-soon { color: var(--muted); border-color: var(--line); }
+
+.feature-list { list-style: none; margin: 0; padding: 0; }
+.feature-list li { border-top: 1px solid var(--line-soft); padding: 13px 0; }
+.feature-list li:first-child { border-top: 0; padding-top: 0; }
+.feature-list h3 { margin: 0 0 4px; }
+.feature-list p { margin: 0; color: var(--muted); font-size: 0.875rem; }
+
+.roadmap { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.roadmap li { background: var(--panel); padding: 20px 24px; }
+.roadmap p { margin: 0; color: var(--muted); font-size: 0.875rem; }
+.road-note { margin: 20px 0 0; }
+
+/* --- descriptions page: toc + figures ------------------------------------ */
+.doc { display: grid; grid-template-columns: 210px 1fr; gap: 48px; align-items: start; }
+.toc { position: sticky; top: 24px; }
+.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.toc li { counter-increment: toc; }
+.toc a {
+  display: block; padding: 7px 0 7px 26px; position: relative;
+  font-family: var(--mono); font-size: 0.78125rem; color: var(--muted);
+  text-decoration: none; border-left: 1px solid var(--line);
+  transition: color .12s linear, border-color .12s linear;
+}
+.toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  position: absolute; left: 10px; color: var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.toc a:hover { color: var(--ink-strong); border-left-color: var(--accent); }
+
+.doc-section { padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
+.doc-section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.doc-section h2 { font-size: 1.3125rem; margin-bottom: 14px; scroll-margin-top: 24px; }
+.doc-section .intro { margin-bottom: 20px; }
+
+/* Screenshot slots. The frame stays visible until a real PNG is dropped into
+   assets/img/ — the <img> hides itself on error, the caption never moves.   */
+.shot { margin: 0 0 22px; }
+.shot .frame {
+  border: 1px dashed var(--line); background: var(--panel-2);
+  aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden;
+}
+.shot .frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.shot .placeholder {
+  font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
+  text-align: center; padding: 20px; line-height: 1.7;
+}
+.shot.has-img .frame { border-style: solid; }
+.shot.has-img .placeholder { display: none; }
+.shot figcaption { font-size: 0.8125rem; color: var(--muted); padding-top: 10px; }
+
+.notes { list-style: none; margin: 0; padding: 0; }
+.notes li { border-top: 1px solid var(--line-soft); padding: 12px 0; display: grid; grid-template-columns: 190px 1fr; gap: 16px; font-size: 0.90625rem; }
+.notes li:first-child { border-top: 0; }
+.notes dt, .notes .n-k { font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-strong); }
+.notes .n-v { color: var(--muted); }
+
+/* --- contact page -------------------------------------------------------- */
+.contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+.form-frame { border: 1px solid var(--line); background: var(--panel); }
+.form-frame iframe { width: 100%; height: 900px; border: 0; display: block; }
+.form-missing { padding: 40px 28px; text-align: center; }
+.form-missing p { color: var(--muted); font-size: 0.875rem; margin: 0 0 8px; max-width: 23em; margin-inline: auto; }
+.form-missing code { display: inline-block; margin-top: 6px; }
+
+.aside-block { border: 1px solid var(--line); background: var(--panel); padding: 24px; margin-bottom: 16px; }
+.aside-block h2 { font-size: 0.9375rem; margin-bottom: 10px; }
+.aside-block p { color: var(--muted); font-size: 0.875rem; margin: 0 0 10px; }
+.aside-block p:last-child { margin-bottom: 0; }
+.aside-block a { color: var(--accent); }
+
+/* --- cta band + footer --------------------------------------------------- */
+.band { background: var(--accent-soft); border-bottom: 1px solid var(--line); padding: 52px 0; }
+.band h2 { margin-bottom: 8px; font-size: 1.375rem; }
+.band p { color: var(--muted); margin: 0 0 24px; max-width: 28em; }
+
+.site-footer { padding: 28px 0 44px; }
+.foot {
+  display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center;
+  font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
+}
+.foot a { text-decoration: none; transition: color .12s linear; }
+.foot a:hover { color: var(--accent); }
+.foot .push { margin-left: auto; }
+
+/* --- responsive ---------------------------------------------------------- */
+@media (max-width: 860px) {
+  .doc { grid-template-columns: 1fr; gap: 28px; }
+  .toc { position: static; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  .product { grid-template-columns: 1fr; gap: 28px; padding: 24px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 760px) {
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .nav { gap: 14px 18px; padding: 12px 0; }
+  .hero { padding: 52px 0 46px; }
+  .page-head { padding: 44px 0 36px; }
+  .section { padding: 44px 0; }
+  .notes li { grid-template-columns: 1fr; gap: 4px; }
+  .form-frame iframe { height: 1100px; }
+}

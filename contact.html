@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="contact.title">Contact · Withermount</title>
+<meta name="description" content="Join the Withermount beta list or get in touch about Taiwan warrant and TAIFEX option data.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/strings.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<!-- NOTE: header + footer are duplicated across all four pages. Edit all four. -->
+<header class="site-header">
+  <nav class="wrap nav">
+    <a class="brand" href="index.html">Wither<span>mount</span></a>
+    <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
+    <a class="nav-link" href="products.html" data-i18n="nav.products">Products</a>
+    <a class="nav-link" href="description.html" data-i18n="nav.desc">Descriptions</a>
+    <a class="nav-link" href="contact.html" aria-current="page" data-i18n="nav.contact">Contact</a>
+    <button class="lang-toggle" type="button" aria-label="切換為中文">繁中</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="contact.eyebrow">Beta access</p>
+      <h1 data-i18n="contact.h1">Get in touch</h1>
+      <p class="lede" data-i18n="contact.lede">Our first product is in beta and access goes out in batches. Fill in the form for an invite, or email us directly if you would rather just ask something.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+
+      <div>
+        <p class="label" data-i18n="contact.formH">Beta signup</p>
+        <div class="form-frame" id="form-frame">
+          <!-- Filled in by the script at the bottom of this file. Until
+               GOOGLE_FORM_URL is set, this shows the not-connected notice. -->
+        </div>
+      </div>
+
+      <aside>
+        <div class="aside-block">
+          <h2 data-i18n="contact.a1h">What happens next</h2>
+          <p data-i18n="contact.a1p">We send an invite by email when the next batch opens. No newsletter, and we do not pass your address on to anyone.</p>
+        </div>
+        <div class="aside-block">
+          <h2 data-i18n="contact.a2h">Email</h2>
+          <p data-i18n="contact.a2p">Questions about coverage, our method, or getting the data into your own model — email is fine and usually faster.</p>
+          <p><a id="contact-email" href="#">—</a></p>
+        </div>
+        <div class="aside-block">
+          <h2 data-i18n="contact.a3h">Status</h2>
+          <p data-i18n="contact.a3p">Beta. Our pipeline runs against live sources during Taiwan market hours; treat the output as research, not as advice.</p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <span data-i18n="foot.brand">Withermount</span>
+    <span data-i18n="foot.tag">Taiwan market data</span>
+    <a class="push" href="contact.html" data-i18n="foot.contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================================
+   TODO — set these two before going live.
+
+   GOOGLE_FORM_URL: open your form, Send → < >  (embed), copy the src from the
+   snippet. It ends in /viewform?embedded=true. Leave it "" and the page shows
+   a not-connected notice instead of a broken frame.
+
+   CONTACT_EMAIL: the address you want shown publicly.
+   ========================================================================== */
+var GOOGLE_FORM_URL = "";
+var CONTACT_EMAIL   = "hansel7121@gmail.com";
+
+(function () {
+  "use strict";
+
+  var email = document.getElementById("contact-email");
+  email.textContent = CONTACT_EMAIL;
+  email.href = "mailto:" + CONTACT_EMAIL;
+
+  var host = document.getElementById("form-frame");
+
+  if (!GOOGLE_FORM_URL) {
+    host.innerHTML =
+      '<div class="form-missing">' +
+        '<p data-i18n="contact.missing1">The signup form is not connected yet.</p>' +
+        '<p data-i18n="contact.missing2">Paste your Google Form embed URL into GOOGLE_FORM_URL at the top of contact.html.</p>' +
+      '</div>';
+    return;
+  }
+
+  var frame = document.createElement("iframe");
+  frame.src = GOOGLE_FORM_URL;
+  frame.title = "Withermount beta signup form";
+  frame.loading = "lazy";
+  host.appendChild(frame);
+
+  /* Plain link under the frame, for anyone whose browser blocks the iframe. */
+  var fallback = document.createElement("p");
+  fallback.style.margin = "14px 0 0";
+  fallback.innerHTML =
+    '<a class="btn btn-ghost" target="_blank" rel="noopener" ' +
+    'href="' + GOOGLE_FORM_URL.replace("?embedded=true", "") + '" ' +
+    'data-i18n="contact.openForm">Open the form in a new tab</a>';
+  host.parentNode.appendChild(fallback);
+})();
+</script>
+
+</body>
+</html>
