@@ -18,6 +18,10 @@
   --accent:      #e0a137;
   --accent-ink:  #0d1013;
   --accent-soft: rgba(224, 161, 55, .12);
+  /* hero tick grid: resting cell, plus the bid/ask pair the scanner uses */
+  --grid-cell:   #273039;
+  --up:          #4e9d72;
+  --down:        #c2564d;
 
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Mono", "Roboto Mono", monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -43,6 +47,9 @@
     --accent:      #9a6408;
     --accent-ink:  #ffffff;
     --accent-soft: rgba(154, 100, 8, .09);
+    --grid-cell:   #ccd3da;
+    --up:          #2f7d55;
+    --down:        #a8443c;
   }
 }
 :root[data-theme="light"] {
@@ -57,6 +64,9 @@
   --accent:      #9a6408;
   --accent-ink:  #ffffff;
   --accent-soft: rgba(154, 100, 8, .09);
+  --grid-cell:   #ccd3da;
+  --up:          #2f7d55;
+  --down:        #a8443c;
 }
 
 /* --- Chinese typography ---------------------------------------------------
@@ -245,9 +255,128 @@ code {
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* --- sections ------------------------------------------------------------ */
-.hero { border-bottom: 1px solid var(--line); padding: 76px 0 68px; }
-.page-head { border-bottom: 1px solid var(--line); padding: 60px 0 48px; }
+/* --- home hero ------------------------------------------------------------
+   The canvas is a sibling of the content, not a background-image, so it can
+   be sized to the hero box and left out entirely when JS is off. The text
+   column sits above it; hero.js keeps every cluster on the right so the two
+   never fight. All of the motion below is gated on prefers-reduced-motion at
+   the foot of this block.                                                   */
+.hero {
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid var(--line); padding: 104px 0 96px;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  /* Fades the field out toward the text column so nothing competes with the
+     headline at narrow widths, where the clusters creep inward. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 46%);
+          mask-image: linear-gradient(to right, transparent 0%, #000 46%);
+}
+/* Below the breakpoint the text runs the full width and the island has
+   nowhere to go but behind it, so it drops back to a faint texture: a
+   steeper mask, and enough opacity taken out that no lit cell competes
+   with body copy sitting on top of it. */
+@media (max-width: 820px) {
+  .hero-grid {
+    opacity: .3;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 74%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 74%);
+  }
+}
+.hero-body { position: relative; z-index: 1; }
+
+.hero-h1 { max-width: 13em; }
+.h1-line { display: block; }
+.h1-accent { color: var(--accent); }
+
+/* Each word (each character, in Chinese) is its own span so it can carry its
+   own delay. The h1 is held back until hero.js has split it, otherwise the
+   unsplit line paints once and then re-animates.
+
+   The hold is scoped to `.js`, set by an inline script in the head. With
+   scripting off the rule never matches and the headline is simply visible —
+   it must never be possible for a failed script to hide the h1. `is-ready`
+   is set on the reduced-motion path too, for the same reason. */
+.js .hero-h1 { visibility: hidden; }
+.js .hero-h1.is-ready { visibility: visible; }
+.hero-h1 .w {
+  display: inline-block;
+  opacity: 0;
+  animation: wm-word .62s cubic-bezier(.22, .61, .36, 1) both;
+}
+@keyframes wm-word {
+  from { opacity: 0; transform: translateY(.42em); filter: blur(5px); }
+  to   { opacity: 1; transform: none;              filter: none;      }
+}
+
+/* The eyebrow, lede and buttons need no JS: the delay rides on --d, set
+   inline per element in index.html. */
+.reveal {
+  opacity: 0;
+  animation: wm-rise .68s cubic-bezier(.22, .61, .36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes wm-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none;             }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-h1 { visibility: visible; }
+  .hero-h1 .w, .reveal { animation: none !important; opacity: 1; transform: none; }
+}
+.page-head { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); padding: 60px 0 48px; }
 .page-head h1 { font-size: clamp(1.75rem, 3.6vw, 2.375rem); margin-bottom: 16px; }
+
+/* --- products: Monte Carlo backdrop ---------------------------------------
+   Same arrangement as the home hero. The canvas is a sibling of the content
+   rather than a background-image, so it can be sized to the box and left out
+   entirely when JS is off; the text sits above it. The history line runs into
+   the masked left half and the simulated fan opens on the clear right.      */
+.page-head.has-chart { padding: 84px 0 68px; }
+.page-head-body { position: relative; z-index: 1; }
+.mc-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 4%, #000 54%);
+          mask-image: linear-gradient(to right, transparent 4%, #000 54%);
+}
+/* Deliberately the smallest type on the site: it is a caption, not copy.
+   Empty until the script fills it, so it takes no space if that never runs.
+
+   Parked in the bottom-right corner of the page head. The right offset lands
+   it on the content column's right edge rather than the viewport's: half the
+   gutter either side of the 1080px wrap, plus that wrap's own 24px padding.
+   Below 1080px the gutter goes negative and the max() floors it at 24px. */
+.mc-note {
+  position: absolute;
+  right: max(24px, calc((100% - var(--wrap)) / 2 + 24px));
+  bottom: 16px;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--mono); font-size: 0.625rem; line-height: 1.6;
+  color: var(--muted); opacity: .75;
+  text-align: right;
+}
+.mc-note:empty { display: none; }
+
+@media (max-width: 820px) {
+  .page-head.has-chart { padding: 60px 0 48px; }
+  .mc-canvas {
+    opacity: .32;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 74%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 74%);
+  }
+  /* No room to corner it once the text runs full width, so it rejoins the
+     flow under the lede rather than sitting on top of it. */
+  .mc-note {
+    position: static; text-align: left;
+    margin-top: 20px; padding: 0 24px;   /* it sits outside .wrap */
+  }
+}
 
 .section { border-bottom: 1px solid var(--line); padding: 56px 0; }
 
@@ -316,6 +445,10 @@ td.opt  { font-family: var(--mono); color: var(--accent); font-size: 0.8125rem; 
 .feature-list li { border-top: 1px solid var(--line-soft); padding: 13px 0; }
 .feature-list li:first-child { border-top: 0; padding-top: 0; }
 .feature-list h3 { margin: 0 0 4px; }
+/* The walkthrough is reached from here, not the nav: each feature heading
+   links to its own section on description.html. */
+.feature-link { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+.feature-link:hover { color: var(--ink-strong); border-bottom-color: var(--accent); }
 .feature-list p { margin: 0; color: var(--muted); font-size: 0.875rem; }
 
 .roadmap { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
@@ -358,7 +491,10 @@ td.opt  { font-family: var(--mono); color: var(--accent); font-size: 0.8125rem; 
   font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
   text-align: center; padding: 20px; line-height: 1.7;
 }
-.shot.has-img .frame { border-style: solid; }
+/* Once a real PNG loads the 16/9 placeholder ratio is dropped, so the
+   screenshot keeps its own shape instead of being cropped by object-fit. */
+.shot.has-img .frame { border-style: solid; aspect-ratio: auto; }
+.shot.has-img .frame img { height: auto; object-fit: contain; }
 .shot.has-img .placeholder { display: none; }
 .shot figcaption { font-size: 0.8125rem; color: var(--muted); padding-top: 10px; }
 

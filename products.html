@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="prod.title">Products · Withermount</title>
-<meta name="description" content="The Taiwan Warrant & Options Scanner — live warrant chain, TAIFEX equity options and an IV surface on one screen. In beta; access through the signup list.">
+<meta name="description" content="The Taiwan Warrant & Options Scanner: live warrant chain, TAIFEX equity options and an IV surface on one screen. In beta, access through the signup list.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/strings.js" defer></script>
 <script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/products-hero.js" defer></script>
 </head>
 <body>
 
@@ -20,7 +21,6 @@
     <a class="brand" href="index.html">Wither<span>mount</span></a>
     <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
     <a class="nav-link" href="products.html" aria-current="page" data-i18n="nav.products">Products</a>
-    <a class="nav-link" href="description.html" data-i18n="nav.desc">Descriptions</a>
     <a class="nav-link" href="contact.html" data-i18n="nav.contact">Contact</a>
     <button class="lang-toggle" type="button" aria-label="切換為中文">繁中</button>
   </nav>
@@ -28,12 +28,19 @@
 
 <main id="main">
 
-  <div class="page-head">
-    <div class="wrap">
+  <!-- The canvas is decorative: real TWSE closes for 2330 plus a Monte Carlo
+       fan, drawn by products-hero.js. The footnote is written by that script
+       from live figures, so it carries no inline copy and no data-i18n. -->
+  <div class="page-head has-chart">
+    <canvas class="mc-canvas" aria-hidden="true"></canvas>
+    <div class="wrap page-head-body">
       <p class="eyebrow" data-i18n="prod.eyebrow">One product, in beta</p>
       <h1 data-i18n="prod.h1">Products</h1>
-      <p class="lede" data-i18n="prod.lede">Everything below runs on the same pipeline: live quotes in, priced contracts out. We have not published pricing yet — access is going out through the beta list.</p>
+      <p class="lede" data-i18n="prod.lede">Everything below runs on one pipeline: live quotes in, priced contracts out. Pricing is not published yet; access goes out through the beta list.</p>
     </div>
+    <!-- Sibling of the wrap, not inside it: it is pinned to the bottom of the
+         page head, and the wrap is only as tall as its own text. -->
+    <p class="mc-note"></p>
   </div>
 
   <section class="section">
@@ -45,8 +52,8 @@
             <span class="badge" data-i18n="prod.badgeBeta">Beta</span>
           </div>
           <div class="prose">
-            <p data-i18n="prod.p1desc">A single screen for the Taiwan warrant and equity option market. It fetches the live chain, prices every contract, and lets you cut the list down to the handful worth looking at.</p>
-            <p data-i18n="prod.p1for">We built it for traders who were already doing this by hand across a broker screen, the TAIFEX site and a spreadsheet.</p>
+            <p data-i18n="prod.p1desc">One screen for the Taiwan warrant and equity option market. It fetches the live chain, prices every contract, and cuts the list to the handful worth a look.</p>
+            <p data-i18n="prod.p1for">Built for traders already doing this by hand across a broker screen, the TAIFEX site and a spreadsheet.</p>
           </div>
           <div class="cta-row">
             <a class="btn btn-primary" href="contact.html" data-i18n="prod.ctaBeta">Join the beta</a>
@@ -55,19 +62,19 @@
         </div>
         <ul class="feature-list">
           <li>
-            <h3 data-i18n="prod.feat1t">Warrant Scanner</h3>
+            <h3><a class="feature-link" href="description.html#warrant-scanner" data-i18n="prod.feat1t">Warrant Scanner</a></h3>
             <p data-i18n="prod.feat1p">Live warrant chain with IV, delta, real leverage, time value and time value %.</p>
           </li>
           <li>
-            <h3 data-i18n="prod.feat2t">Options Scanner</h3>
+            <h3><a class="feature-link" href="description.html#options-scanner" data-i18n="prod.feat2t">Options Scanner</a></h3>
             <p data-i18n="prod.feat2p">TAIFEX equity option quotes priced the same way, with live-quote vs settlement flagged.</p>
           </li>
           <li>
-            <h3 data-i18n="prod.feat3t">IV Surface</h3>
+            <h3><a class="feature-link" href="description.html#iv-surface" data-i18n="prod.feat3t">IV Surface</a></h3>
             <p data-i18n="prod.feat3p">3D volatility surface across strike and days to expiry.</p>
           </li>
           <li>
-            <h3 data-i18n="prod.feat4t">Filters</h3>
+            <h3><a class="feature-link" href="description.html#filters" data-i18n="prod.feat4t">Filters</a></h3>
             <p data-i18n="prod.feat4p">Cut by option type, days to expiry, minimum leverage, maximum time value % and minimum volume.</p>
           </li>
         </ul>
@@ -117,24 +124,24 @@
             <h3 data-i18n="prod.r2t">Historical data</h3>
             <span class="badge badge-soon" data-i18n="prod.badgeSoon">Planned</span>
           </div>
-          <p data-i18n="prod.r2p">End-of-day snapshots of the priced chain, so a strategy can be tested against something other than today.</p>
+          <p data-i18n="prod.r2p">End-of-day snapshots of the priced chain, so a strategy can be tested on more than today.</p>
         </li>
         <li>
           <div class="product-head">
             <h3 data-i18n="prod.r3t">API access</h3>
             <span class="badge badge-soon" data-i18n="prod.badgeSoon">Planned</span>
           </div>
-          <p data-i18n="prod.r3p">The same priced contracts over an API, for people who want the numbers in their own model rather than on a screen.</p>
+          <p data-i18n="prod.r3p">The same priced contracts over an API, for anyone who wants the numbers in their own model rather than on a screen.</p>
         </li>
       </ul>
-      <p class="lede road-note" data-i18n="prod.roadNote">Not sold yet, and we are not promising dates. We list them so you know where this is going — if one of these is what you actually need, tell us on the contact page and it moves up.</p>
+      <p class="lede road-note" data-i18n="prod.roadNote">Not sold yet, and we are not promising dates. These show where the product is heading. If one of them is what you need, tell us on the contact page and it moves up.</p>
     </div>
   </section>
 
   <div class="band">
     <div class="wrap">
       <h2 data-i18n="band.h2">Our first product is in beta.</h2>
-      <p data-i18n="band.p">We release access in small batches while the data pipeline is tuned. Leave your email and we will send an invite with the next round.</p>
+      <p data-i18n="band.p">Access goes out in small batches while the pipeline is tuned. Leave your email for an invite with the next round.</p>
       <a class="btn btn-primary" href="contact.html" data-i18n="band.cta">Join the beta</a>
     </div>
   </div>

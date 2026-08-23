@@ -70,6 +70,11 @@
     }
 
     window.WM_LANG = lang;
+
+    /* Anything that decorates a translated string has to rebuild itself here:
+       the loop above assigns textContent, which drops every child element the
+       decoration added. hero.js re-splits the headline on this.             */
+    document.dispatchEvent(new CustomEvent("wm:lang", { detail: lang }));
   }
 
   function start() {

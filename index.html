@@ -4,11 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="home.title">Withermount</title>
-<meta name="description" content="Withermount builds market data products for the Taiwan exchanges — cleaner, faster data for retail and institutional traders.">
+<meta name="description" content="Withermount builds market data products for the Taiwan exchanges: cleaner, faster data for retail and institutional traders.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/site.css">
+<!-- Marks that scripting is on, before first paint. The hero headline is held
+     back only under `.js`, so with scripting off it stays plainly visible
+     rather than waiting for a splitter that will never run. -->
+<script>document.documentElement.classList.add("js");</script>
 <script src="assets/js/strings.js" defer></script>
 <script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/hero.js" defer></script>
 </head>
 <body>
 
@@ -20,7 +25,6 @@
     <a class="brand" href="index.html">Wither<span>mount</span></a>
     <a class="nav-link" href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
     <a class="nav-link" href="products.html" data-i18n="nav.products">Products</a>
-    <a class="nav-link" href="description.html" data-i18n="nav.desc">Descriptions</a>
     <a class="nav-link" href="contact.html" data-i18n="nav.contact">Contact</a>
     <button class="lang-toggle" type="button" aria-label="切換為中文">繁中</button>
   </nav>
@@ -28,12 +32,19 @@
 
 <main id="main">
 
+  <!-- The canvas paints the tick-grid backdrop and is purely decorative; the
+       hero reads identically with it absent, and hero.js never adds one when
+       the visitor has asked for reduced motion. -->
   <div class="hero">
-    <div class="wrap">
-      <p class="eyebrow" data-i18n="home.eyebrow">Taiwan market data</p>
-      <h1 data-i18n="home.h1">Cleaner, faster data for the Taiwan market.</h1>
-      <p class="lede" data-i18n="home.lede">Withermount builds market data products for the Taiwan exchanges. We take the raw feeds — TWSE, TAIFEX, the warrant market — clean them up, compute what is missing, and hand back something you can trade on instead of something you have to reconcile first.</p>
-      <div class="cta-row">
+    <canvas class="hero-grid" aria-hidden="true"></canvas>
+    <div class="wrap hero-body">
+      <p class="eyebrow reveal" style="--d: 60ms" data-i18n="home.eyebrow">Taiwan market data</p>
+      <h1 class="hero-h1">
+        <span class="h1-line h1-accent" data-i18n="home.h1a">Cleaner, faster data</span>
+        <span class="h1-line" data-i18n="home.h1b">for the Taiwan market.</span>
+      </h1>
+      <p class="lede reveal" style="--d: 620ms" data-i18n="home.lede">Withermount builds market data products for the Taiwan exchanges. We clean the raw TWSE, TAIFEX and warrant feeds, compute what they leave out, and return data you can trade on rather than reconcile.</p>
+      <div class="cta-row reveal" style="--d: 720ms">
         <a class="btn btn-primary" href="products.html" data-i18n="home.ctaProducts">See what we build</a>
         <a class="btn btn-ghost" href="contact.html" data-i18n="home.ctaContact">Talk to us</a>
       </div>
@@ -45,8 +56,8 @@
       <p class="label" data-i18n="home.missionLabel">Our mission</p>
       <h2 class="mission-h" data-i18n="home.missionH">Traders in Taiwan should not be the last people to get usable data.</h2>
       <div class="prose">
-        <p data-i18n="home.missionP1">Taiwan market data is scattered. Quotes sit in one place, contract specifications in another, and the derived figures that actually inform a decision — implied volatility, greeks, real leverage — usually sit nowhere at all. Institutions end up rebuilding the same pipeline in private, and retail traders mostly go without.</p>
-        <p data-i18n="home.missionP2">We are closing that gap for both. The same cleaned, computed data, delivered fast enough to act on, whether you are running a book or trading your own account.</p>
+        <p data-i18n="home.missionP1">Taiwan market data is scattered. Quotes sit in one place, contract specifications in another, and the figures that actually drive a decision sit nowhere at all: implied volatility, greeks, real leverage. Institutions rebuild the same pipeline in private, and retail traders go without.</p>
+        <p data-i18n="home.missionP2">We close that gap for both: the same cleaned, computed data, fast enough to act on, whether you run a book or trade your own account.</p>
       </div>
     </div>
   </section>
@@ -57,15 +68,15 @@
       <div class="grid-cells grid-3">
         <div class="cell">
           <h3 data-i18n="home.pr1t">Cleaned, not just relayed</h3>
-          <p data-i18n="home.pr1p">We reconcile across sources and fall back when a primary feed is thin, so what you get is a usable price rather than whatever the exchange file happened to contain that day.</p>
+          <p data-i18n="home.pr1p">We reconcile across sources and fall back when a primary feed is thin. You get a usable price, not whatever the exchange file held that day.</p>
         </div>
         <div class="cell">
           <h3 data-i18n="home.pr2t">Fast enough to act on</h3>
-          <p data-i18n="home.pr2p">Live through Taiwan market hours and computed on the Asia/Taipei clock, so nothing is a day stale because of where a server happens to sit.</p>
+          <p data-i18n="home.pr2p">Live through Taiwan market hours, computed on the Asia/Taipei clock. Nothing goes a day stale because of where a server sits.</p>
         </div>
         <div class="cell">
           <h3 data-i18n="home.pr3t">Open about method</h3>
-          <p data-i18n="home.pr3p">Every assumption behind a computed number — model, rate, contract size — is published rather than buried. You can check our work.</p>
+          <p data-i18n="home.pr3p">Every assumption behind a computed number is published rather than buried: model, rate, contract size. You can check our work.</p>
         </div>
       </div>
     </div>
@@ -80,21 +91,21 @@
             <h3 data-i18n="prod.p1name">Taiwan Warrant &amp; Options Scanner</h3>
             <span class="badge" data-i18n="prod.badgeBeta">Beta</span>
           </div>
-          <p data-i18n="home.b1p">Live warrant and TAIFEX option chains on one screen, with implied volatility, delta and real leverage computed on every contract.</p>
+          <p data-i18n="home.b1p">Live warrant and TAIFEX option chains on one screen. Implied volatility, delta and real leverage on every contract.</p>
         </div>
         <div class="cell">
           <div class="product-head">
             <h3 data-i18n="prod.r2t">Historical data</h3>
             <span class="badge badge-soon" data-i18n="prod.badgeSoon">Planned</span>
           </div>
-          <p data-i18n="prod.r2p">End-of-day snapshots of the priced chain, so a strategy can be tested against something other than today.</p>
+          <p data-i18n="prod.r2p">End-of-day snapshots of the priced chain, so a strategy can be tested on more than today.</p>
         </div>
         <div class="cell">
           <div class="product-head">
             <h3 data-i18n="prod.r3t">API access</h3>
             <span class="badge badge-soon" data-i18n="prod.badgeSoon">Planned</span>
           </div>
-          <p data-i18n="prod.r3p">The same priced contracts over an API, for people who want the numbers in their own model rather than on a screen.</p>
+          <p data-i18n="prod.r3p">The same priced contracts over an API, for anyone who wants the numbers in their own model rather than on a screen.</p>
         </div>
       </div>
       <p class="lede road-note" data-i18n="home.buildNote">One product is live in beta, two more are in progress. Full detail on the products page.</p>
@@ -121,7 +132,7 @@
   <div class="band">
     <div class="wrap">
       <h2 data-i18n="band.h2">Our first product is in beta.</h2>
-      <p data-i18n="band.p">We release access in small batches while the data pipeline is tuned. Leave your email and we will send an invite with the next round.</p>
+      <p data-i18n="band.p">Access goes out in small batches while the pipeline is tuned. Leave your email for an invite with the next round.</p>
       <a class="btn btn-primary" href="contact.html" data-i18n="band.cta">Join the beta</a>
     </div>
   </div>
